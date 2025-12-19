@@ -21,8 +21,52 @@ document.getElementById("exec").addEventListener("click", () => {
   const x2 = Number(document.getElementById("Bx").value);
   const y2 = Number(document.getElementById("By").value);
 
-  const { distance } = calculateDistance(x1, y1, x2, y2);
+  const { dx, dy, distance } = calculateDistance(x1, y1, x2, y2);
 
   document.getElementById("output").textContent =
-    `Distance: ${distance.toFixed(2)}`;
+    `Distance: ${distance.toFixed(2)} units`;
+  
+  let dirX = "";
+  let dirY = "";
+
+  const useCustom = document.getElementById("showDirections").checked;
+
+  // Defaults
+  let posX = "East";
+  let negX = "West";
+  let posY = "North";
+  let negY = "South";
+
+  const outDirection = document.getElementById("outDirection");
+
+  if (useCustom) {
+    posX = document.getElementById("AxisPosX").value || posX;
+    negX = document.getElementById("AxisNegX").value || negX;
+    posY = document.getElementById("AxisPosY").value || posY;
+    negY = document.getElementById("AxisNegY").value || negY;
+
+    // X direction
+    if (dx > 0) dirX = `${Math.abs(dx)} ${posX}`;
+    else if (dx < 0) dirX = `${Math.abs(dx)} ${negX}`;
+
+    // Y direction
+    if (dy > 0) dirY = `${Math.abs(dy)} ${posY}`;
+    else if (dy < 0) dirY = `${Math.abs(dy)} ${negY}`;
+
+    let directionText = "";
+
+    if (dirX && dirY) {
+      directionText = `Move ${dirX} and ${dirY}`;
+    } else if (dirX) {
+      directionText = `Move ${dirX}`;
+    } else if (dirY) {
+      directionText = `Move ${dirY}`;
+    } else {
+      directionText = "No movement (same point)";
+    }
+
+    outDirection.textContent = directionText;
+  } else {
+    outDirection.textContent = "";
+  }
 });

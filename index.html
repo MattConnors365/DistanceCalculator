@@ -22,8 +22,28 @@
     <label for="By">Enter the Y coordinate of the second point</label>
     <input type="number" id="By">
   </div>
+  <div id="Naming">
+    <label for="showDirections">Show directions? </label>
+    <input type="checkbox" id="showDirections">
+    <br>
+    <label for="AxisPosX">Positive X: </label>
+    <input type="text" id="AxisPosX" placeholder="East">
+    <br>
+    <label for="AxisNegX">Negative X: </label>
+    <input type="text" id="AxisNegX" placeholder="West">
+    <br>
+    <label for="AxisPosY">Positive Y: </label>
+    <input type="text" id="AxisPosY" placeholder="North">
+    <br>
+    <label for="AxisNegY">Negative Y: </label>
+    <input type="text" id="AxisNegY" placeholder="South">
+  </div>
   <button id="exec">Calculate distance</button>
-  <p id="output"></p>
+  <br>
+  <div id="outputBox">
+    <p id="output"></p>
+    <p id="outDirection"></p>
+  </div>
   <br>
   <h2>Explanation</h2>
   <p>This is a simple distance calculator</p>
